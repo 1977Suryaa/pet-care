@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Paws & Care — Pet Care Clinic</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 4.5rem;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 0.9rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.28rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .nav-pill {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:hover { background: rgba(255,255,255,0.28); }
+    .nav-pill.active {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+    }
+
+    /* Mobile Bottom App Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+      z-index: 120;
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bnav-btn {
+      background: none;
+      border: none;
+      padding: 0.6rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .bnav-btn.active { color: var(--primary); }
+    .bnav-btn span.ico { font-size: 1.2rem; }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeIn 0.2s ease-in; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #0d9488, #14b8a6);
+      color: white;
+      padding: 2rem 1.75rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
+    }
+
+    .hero h1 { font-size: 1.75rem; margin-bottom: 0.45rem; }
+    .hero p { opacity: 0.94; font-size: 0.98rem; max-width: 650px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn-hero {
+      background: var(--accent);
+      color: #1e293b;
+      border: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-hero-outline {
+      background: rgba(255,255,255,0.16);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Cards & Grids */
+    .section-heading {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 1.5rem 0 0.9rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.35rem;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Service Cards on Home */
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .service-icon { font-size: 1.8rem; }
+    .service-card h3 { font-size: 1.02rem; color: var(--primary-dark); }
+    .service-card p { font-size: 0.87rem; color: var(--muted); }
+
+    .btn-link-sm {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    /* Contact Cards */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      background: var(--primary-light);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label { font-size: 0.88rem; font-weight: 600; }
+    label span.req { color: var(--danger); }
+
+    input, select, textarea {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Time Slots */
+    .slots-legend {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot.avail { background: #fff; border: 2px solid var(--primary); }
+    .dot.sel { background: var(--primary); }
+    .dot.booked { background: var(--danger); }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    .slot-btn {
+      padding: 0.7rem 0.5rem;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      transition: all 0.18s;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .slot-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .slot-btn:disabled {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .slot-sub { font-size: 0.72rem; font-weight: 500; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .alert {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .alert.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 250;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    }
+
+    .modal h2 { color: var(--success); margin-bottom: 0.45rem; }
+
+    .ticket-box {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .ticket-row span:first-child { color: var(--muted); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .top-nav { display: none; }
+      .bottom-nav { display: block; }
+      .hero h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="showPage('home')">
+        <span>🐾</span>
+        <span>Paws & Care Pet Clinic</span>
+      </div>
+      <nav class="top-nav">
+        <button class="nav-pill active" id="topHome" onclick="showPage('home')">🏠 Home</button>
+        <button class="nav-pill" id="topBook" onclick="showPage('book')">📅 Book Appointment</button>
+        <button class="nav-pill" id="topContact" onclick="showPage('contact')">📞 Contact Us</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <section id="homePage" class="page-view active">
+      <div class="hero">
+        <h1>Loving Care for Your Happy Pets</h1>
+        <p>Welcome to Paws & Care Pet Clinic! Book exclusive one-on-one appointment slots for grooming, vet checkups, vaccinations, and home visits with zero waiting time.</p>
+        <div class="hero-actions">
+          <button class="btn-hero" onclick="showPage('book')">📅 Book Appointment Now</button>
+          <button class="btn-hero-outline" onclick="showPage('contact')">📞 Contact & Locations</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0;">
+          <strong style="color:var(--primary);">⏰ Exclusive Time Slots</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:0.35rem;">
+            Only 1 customer per time slot so your pet receives calm, undivided attention.
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <strong style="color:var(--primary);">🩺 Experienced Team</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:0.35rem;">
+            Caring veterinarians and certified pet groomers for dogs, cats, birds, and rabbits.
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <strong style="color:var(--primary);">🏠 Clinic & Home Visits</strong>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:0.35rem;">
+            Visit our nearby branch or book a comfortable home visit right at your doorstep.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Our Pet Care Services</h2>
+      <div class="grid-3">
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🛁</div>
+            <h3>Full Grooming & Bath</h3>
+            <p>Warm herbal bath, blow-dry, fur styling, brushing, and hygiene care.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('Full Grooming & Bath')">Book Grooming →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🩺</div>
+            <h3>General Vet Checkup</h3>
+            <p>Complete health checkup, temperature, weight check, and doctor consultation.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('General Vet Checkup')">Book Checkup →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💉</div>
+            <h3>Vaccination</h3>
+            <p>Essential puppy/kitten and annual booster vaccinations with health record.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('Vaccination')">Book Vaccination →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">✂️</div>
+            <h3>Nail & Ear Care</h3>
+            <p>Gentle nail trimming, paw pad moisturizing, and safe ear cleaning.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('Nail Trimming & Ear Cleaning')">Book Nail Care →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🏡</div>
+            <h3>Daycare & Boarding</h3>
+            <p>Safe, clean, supervised play & stay space while you are at work or travelling.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('Pet Daycare / Boarding')">Book Daycare →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🦷</div>
+            <h3>Dental Care</h3>
+            <p>Oral health check, plaque removal, and fresh breath treatment for pets.</p>
+          </div>
+          <button class="btn-link-sm" onclick="bookService('Dental Care')">Book Dental →</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <strong style="font-size:1.05rem;">Need help or have a question?</strong>
+          <p style="font-size:0.88rem; color:var(--muted);">Open Daily: 9:00 AM – 7:00 PM | Helpline: +91 98765 43210</p>
+        </div>
+        <button class="btn-link-sm" style="padding:0.65rem 1rem;" onclick="showPage('contact')">View Contact Details</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BOOKING SCREEN ==================== -->
+    <section id="bookPage" class="page-view">
+      <div class="hero" style="padding:1.4rem 1.6rem;">
+        <h1>Book Your Pet Care Appointment</h1>
+        <p>Select your location, date, and available timing slot. Each slot is reserved for one customer only.</p>
+      </div>
+
+      <div id="formAlert" class="alert"></div>
+
+      <form id="bookingForm">
+        <!-- Location, Date & Slots -->
+        <div class="card">
+          <div class="card-title">1. Location & Timing Slot</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="clinicLocation">Clinic Location / Service Mode <span class="req">*</span></label>
+              <select id="clinicLocation" required>
+                <option value="">-- Select Location --</option>
+                <option value="Main Clinic - City Center">Main Clinic - City Center</option>
+                <option value="Northside Pet Care Branch">Northside Pet Care Branch</option>
+                <option value="South Avenue Grooming & Vet">South Avenue Grooming & Vet</option>
+                <option value="Home Visit (Customer Address)">Home Visit (At Your Address)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="appointmentDate">Appointment Date <span class="req">*</span></label>
+              <input type="date" id="appointmentDate" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:0.5rem;">
+            <label>Select Available Time Slot <span class="req">*</span></label>
+            <div class="slots-legend">
+              <div class="legend-item"><span class="dot avail"></span> Available</div>
+              <div class="legend-item"><span class="dot sel"></span> Selected</div>
+              <div class="legend-item"><span class="dot booked"></span> Already Booked</div>
+            </div>
+            <div class="slots-grid" id="slotsGrid">Loading slots...</div>
+            <input type="hidden" id="selectedTime" required />
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="card">
+          <div class="card-title">2. Customer Details</div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="customerName">Full Name <span class="req">*</span></label>
+              <input type="text" id="customerName" placeholder="e.g., Rahul Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="customerPhone" placeholder="e.g., 9876543210" required />
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email Address</label>
+              <input type="email" id="customerEmail" placeholder="e.g., rahul@email.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress">Customer Location / Full Address <span class="req">*</span></label>
+            <input type="text" id="customerAddress" placeholder="House No, Street, Area, Landmark, City" required />
+          </div>
+        </div>
+
+        <!-- Pet Details -->
+        <div class="card">
+          <div class="card-title">3. Pet Details & Service</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="petName">Pet Name <span class="req">*</span></label>
+              <input type="text" id="petName" placeholder="e.g., Bruno" required />
+            </div>
+            <div class="form-group">
+              <label for="petType">Pet Type <span class="req">*</span></label>
+              <select id="petType" required>
+                <option value="">-- Select Pet Type --</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Bird">Bird</option>
+                <option value="Rabbit">Rabbit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="petBreedAge">Breed & Age <span class="req">*</span></label>
+              <input type="text" id="petBreedAge" placeholder="e.g., Golden Retriever, 2 years" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceType">Service Needed <span class="req">*</span></label>
+              <select id="serviceType" required>
+                <option value="">-- Select Service --</option>
+                <option value="Full Grooming & Bath">Full Grooming & Bath</option>
+                <option value="General Vet Checkup">General Vet Checkup</option>
+                <option value="Vaccination">Vaccination</option>
+                <option value="Nail Trimming & Ear Cleaning">Nail Trimming & Ear Cleaning</option>
+                <option value="Pet Daycare / Boarding">Pet Daycare / Boarding</option>
+                <option value="Dental Care">Dental Care</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="petNotes">Special Notes / Allergies / Health Info</label>
+            <textarea id="petNotes" rows="2" placeholder="Any allergies, health conditions, or special handling instructions..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Confirm Pet Appointment</button>
+      </form>
+    </section>
+
+    <!-- ==================== 3. CONTACT SCREEN ==================== -->
+    <section id="contactPage" class="page-view">
+      <div class="hero" style="padding:1.5rem 1.6rem;">
+        <h1>Contact Paws & Care</h1>
+        <p>Reach out to our front desk for urgent queries, home visits, or directions to our pet clinics.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Direct Contact Details</div>
+        <div class="grid-2">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">Reception & Booking Helpline</div>
+              <a href="tel:+919876543210">+91 98765 43210</a>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">Mon – Sun: 9:00 AM to 7:00 PM</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">WhatsApp Support</div>
+              <a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">Share pet photos or ask quick questions</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">Email Support</div>
+              <a href="mailto:care@pawsandcare.in">care@pawsandcare.in</a>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">Replies within 2–4 working hours</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🚨</div>
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">24/7 Emergency Vet Care</div>
+              <a href="tel:+919811122233">+91 98111 22233</a>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">For urgent medical emergencies only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Our Clinic Branches & Timings</div>
+        <div class="grid-3">
+          <div>
+            <strong>📍 Main Clinic - City Center</strong>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;">
+              Shop 12, Green Park Arcade, MG Road, City Center<br />
+              Open Daily: 9:00 AM – 7:00 PM
+            </p>
+          </div>
+          <div>
+            <strong>📍 Northside Pet Care Branch</strong>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;">
+              Plot 45, Lakeview Avenue, Northside<br />
+              Open Daily: 9:00 AM – 7:00 PM
+            </p>
+          </div>
+          <div>
+            <strong>📍 South Avenue Grooming & Vet</strong>
+            <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;">
+              2nd Floor, Rose Plaza, South Avenue<br />
+              Open Daily: 9:00 AM – 7:00 PM
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="showPage('book')">📅 Ready to Visit? Book Your Slot Now</button>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom App Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" id="botHome" onclick="showPage('home')">
+        <span class="ico">🏠</span><span>Home</span>
+      </button>
+      <button class="bnav-btn" id="botBook" onclick="showPage('book')">
+        <span class="ico">📅</span><span>Book Slot</span>
+      </button>
+      <button class="bnav-btn" id="botContact" onclick="showPage('contact')">
+        <span class="ico">📞</span><span>Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h2>✅ Appointment Confirmed!</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">Your booking has been sent to our receptionist.</p>
+      <div class="ticket-box" id="ticketDetails"></div>
+      <button class="btn-primary" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TO CONNECT ACROSS DIFFERENT DEVICES (PHONE & PC):
+    // Paste the SAME Firebase Realtime Database URL in BOTH index.html & receptionist.html
+    // Example: "https://my-pet-clinic-default-rtdb.firebaseio.com"
+    // =========================================================================
+    const CLOUD_DB_URL = "";
+
+    const STORAGE_KEY = "pet_care_appointments_v1";
+    const TIME_SLOTS = [
+      "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
+      "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM"
+    ];
+
+    function showPage(page) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-pill, .bnav-btn").forEach(el => el.classList.remove("active"));
+
+      if (page === "home") {
+        document.getElementById("homePage").classList.add("active");
+        document.getElementById("topHome").classList.add("active");
+        document.getElementById("botHome").classList.add("active");
+      } else if (page === "book") {
+        document.getElementById("bookPage").classList.add("active");
+        document.getElementById("topBook").classList.add("active");
+        document.getElementById("botBook").classList.add("active");
+        renderTimeSlots();
+      } else if (page === "contact") {
+        document.getElementById("contactPage").classList.add("active");
+        document.getElementById("topContact").classList.add("active");
+        document.getElementById("botContact").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bookService(serviceName) {
+      document.getElementById("serviceType").value = serviceName;
+      showPage("book");
+    }
+
+    function isCloudMode() {
+      return CLOUD_DB_URL.trim().length > 0;
+    }
+
+    async function fetchBookings() {
+      if (isCloudMode()) {
+        const res = await fetch(`${CLOUD_DB_URL.replace(/\/$/, "")}/appointments.json`);
+        if (!res.ok) throw new Error("Unable to fetch appointments");
+        const data = await res.json();
+        return data ? Object.values(data) : [];
+      } else {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        try { return JSON.parse(raw); } catch { return []; }
+      }
+    }
+
+    async function saveBooking(booking) {
+      if (isCloudMode()) {
+        const res = await fetch(`${CLOUD_DB_URL.replace(/\/$/, "")}/appointments/${booking.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(booking)
+        });
+        if (!res.ok) throw new Error("Unable to save appointment");
+      } else {
+        const list = await fetchBookings();
+        list.push(booking);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function esc(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById("formAlert");
+      box.className = `alert ${type}`;
+      box.textContent = msg;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideAlert() {
+      const box = document.getElementById("formAlert");
+      box.className = "alert";
+      box.textContent = "";
+    }
+
+    async function renderTimeSlots() {
+      const dateInput = document.getElementById("appointmentDate").value;
+      const grid = document.getElementById("slotsGrid");
+      const hiddenTime = document.getElementById("selectedTime");
+
+      hiddenTime.value = "";
+      if (!dateInput) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Select a date first.</p>`;
+        return;
+      }
+
+      grid.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Checking available slots...</p>`;
+
+      let bookings = [];
+      try {
+        bookings = await fetchBookings();
+      } catch (err) {
+        grid.innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Error loading slots. Please refresh.</p>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      TIME_SLOTS.forEach(slot => {
+        const isBooked = bookings.some(
+          b => b.date === dateInput && b.time === slot && b.status !== "Cancelled"
+        );
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        btn.disabled = isBooked;
+        btn.innerHTML = `
+          <span>${slot}</span>
+          <span class="slot-sub">${isBooked ? "Booked" : "Available"}</span>
+        `;
+
+        if (!isBooked) {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".slot-btn").forEach(el => el.classList.remove("selected"));
+            btn.classList.add("selected");
+            hiddenTime.value = slot;
+          });
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      hideAlert();
+
+      const time = document.getElementById("selectedTime").value;
+      const date = document.getElementById("appointmentDate").value;
+
+      if (!time) {
+        showAlert("Please select an available timing slot first.", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Confirming...";
+
+      try {
+        const existing = await fetchBookings();
+        const conflict = existing.some(
+          b => b.date === date && b.time === time && b.status !== "Cancelled"
+        );
+
+        if (conflict) {
+          showAlert("Sorry! That timing slot was just booked by another customer. Please choose another slot.", "error");
+          await renderTimeSlots();
+          return;
+        }
+
+        const newBooking = {
+          id: "PET-" + Math.floor(100000 + Math.random() * 900000),
+          location: document.getElementById("clinicLocation").value.trim(),
+          date,
+          time,
+          customerName: document.getElementById("customerName").value.trim(),
+          customerPhone: document.getElementById("customerPhone").value.trim(),
+          customerEmail: document.getElementById("customerEmail").value.trim(),
+          customerAddress: document.getElementById("customerAddress").value.trim(),
+          petName: document.getElementById("petName").value.trim(),
+          petType: document.getElementById("petType").value,
+          petBreedAge: document.getElementById("petBreedAge").value.trim(),
+          serviceType: document.getElementById("serviceType").value,
+          petNotes: document.getElementById("petNotes").value.trim(),
+          status: "Confirmed",
+          createdAt: new Date().toLocaleString()
+        };
+
+        await saveBooking(newBooking);
+
+        document.getElementById("ticketDetails").innerHTML = `
+          <div class="ticket-row"><span>Booking ID:</span><strong>${esc(newBooking.id)}</strong></div>
+          <div class="ticket-row"><span>Date & Time:</span><strong>${esc(newBooking.date)} at ${esc(newBooking.time)}</strong></div>
+          <div class="ticket-row"><span>Location:</span><strong>${esc(newBooking.location)}</strong></div>
+          <div class="ticket-row"><span>Customer:</span><strong>${esc(newBooking.customerName)} (${esc(newBooking.customerPhone)})</strong></div>
+          <div class="ticket-row"><span>Pet:</span><strong>${esc(newBooking.petName)} (${esc(newBooking.petType)})</strong></div>
+          <div class="ticket-row"><span>Service:</span><strong>${esc(newBooking.serviceType)}</strong></div>
+        `;
+        document.getElementById("confirmModal").classList.add("open");
+
+        this.reset();
+        document.getElementById("appointmentDate").value = date;
+        await renderTimeSlots();
+      } catch (err) {
+        showAlert("Could not save booking. Please check your connection and try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Pet Appointment";
+      }
+    });
+
+    function closeModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      showPage("home");
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) renderTimeSlots();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const today = getTodayDateStr();
+      const dateInput = document.getElementById("appointmentDate");
+      dateInput.min = today;
+      dateInput.value = today;
+      dateInput.addEventListener("change", renderTimeSlots);
+      renderTimeSlots();
+    });
+  </script>
+</body>
+</html>
